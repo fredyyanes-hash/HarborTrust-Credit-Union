@@ -1,0 +1,46 @@
+(function(){
+var nav=document.querySelector('.nav'),b=document.querySelector('.burger');
+if(b)b.addEventListener('click',function(){nav.classList.toggle('open')});
+document.querySelectorAll('[data-open]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var m=document.getElementById(el.dataset.open);if(m)m.classList.add('open')})});
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))m.classList.remove('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(function(m){m.classList.remove('open')})});
+document.querySelectorAll('.car').forEach(function(c){
+var tr=c.querySelector('.track'),sl=c.querySelectorAll('.slide'),dots=c.querySelectorAll('.dots button'),pv=c.querySelector('.prev'),nx=c.querySelector('.next'),i=0;
+function per(){return window.innerWidth<1100?1:2}
+function max(){return Math.max(0,sl.length-per())}
+function go(n){i=Math.min(Math.max(n,0),max());var w=sl[0].getBoundingClientRect().width+24;tr.style.transform='translateX('+(-i*w)+'px)';if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===max();dots.forEach(function(d,k){d.classList.toggle('on',k===i)})}
+if(pv)pv.onclick=function(){go(i-1)};if(nx)nx.onclick=function(){go(i+1)};
+dots.forEach(function(d,k){d.onclick=function(){go(k)}});window.addEventListener('resize',function(){go(i)});go(0)});
+document.querySelectorAll('form[data-demo]').forEach(function(f){f.setAttribute('novalidate','');f.addEventListener('submit',function(e){e.preventDefault();var ok=true;f.querySelectorAll('[required]').forEach(function(inp){var fl=inp.closest('.field');var bad=!inp.value.trim();if(fl)fl.classList.toggle('err',bad);if(bad)ok=false});if(ok){var t=f.dataset.next;if(t){location.href=t}else{var m=document.getElementById(f.dataset.done);if(m)m.classList.add('open')}}})});
+})();
+
+/* calculators + comparison chips */
+(function(){
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+  var pay=function(P,apr,n){var r=apr/1200;return r===0?P/n:P*r/(1-Math.pow(1+r,-n));};
+  var calcs={
+    loan:function(v){var m=pay(v.amt,v.apr,v.yrs*12);return [fmt(m)+' / month','Based on an estimated loan amount of '+fmt(v.amt)+', an interest rate of '+v.apr+'%, and a term of '+v.yrs+' years.'];},
+    auto:function(v){var P=v.price-v.down,m=pay(P,v.apr,v.mo);return [fmt(m)+' / month','Based on a vehicle price of '+fmt(v.price)+', a down payment of '+fmt(v.down)+', and a term of '+v.mo+' months.'];},
+    mort:function(v){var P=v.price-v.down,m=pay(P,v.apr,v.yrs*12)+(v.tax+v.ins)/12;return [fmt(m)+' / month','Includes estimated principal, interest, property tax and homeowners insurance on a home price of '+fmt(v.price)+'.'];},
+    sav:function(v){var r=v.rate/1200,n=v.yrs*12,fv=v.init*Math.pow(1+r,n)+(r===0?v.mc*n:v.mc*(Math.pow(1+r,n)-1)/r),dep=v.init+v.mc*n;return [fmt(fv),'Starting with '+fmt(v.init)+' and contributing '+fmt(v.mc)+' each month, your savings could grow over '+v.yrs+' years. That is about '+fmt(fv-dep)+' in estimated interest.'];}
+  };
+  document.querySelectorAll('[data-calc]').forEach(function(box){
+    var btn=box.querySelector('button'),res=box.querySelector('.result');
+    btn.addEventListener('click',function(){
+      var v={},bad=false;
+      box.querySelectorAll('input[data-k]').forEach(function(i){
+        var n=parseFloat(String(i.value).replace(/[$,%\s,]/g,''));
+        var f=i.closest('.field');
+        if(isNaN(n)||n<0){bad=true;f.classList.add('err');}else{f.classList.remove('err');v[i.dataset.k]=n;}
+      });
+      if(bad){res.classList.remove('show');return;}
+      var out=calcs[box.dataset.calc](v);
+      res.querySelector('b').textContent=out[0];res.querySelector('.out').textContent=out[1];res.classList.add('show');
+    });
+  });
+  var chips=document.querySelector('[data-chips]');
+  if(chips){chips.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;
+    var on=chips.querySelectorAll('.chip.on');
+    if(c.classList.contains('on')){c.classList.remove('on');return;}
+    if(on.length>=2)on[0].classList.remove('on');c.classList.add('on');});}
+})();
