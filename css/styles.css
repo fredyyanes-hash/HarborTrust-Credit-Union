@@ -205,3 +205,56 @@ a{color:inherit;text-decoration:none}
 .map{height:300px}
 }
 .table td .btn{white-space:nowrap}
+
+/* ---- Personal Banking (matches Figma 1.0) ---- */
+.navlinks a.tab.on{border-bottom-color:transparent}
+.hero.pb{align-items:flex-start;padding:83px 64px 0;min-height:488px}
+.hero.pb>.bg{background-size:cover;background-position:center 72.6%}
+.hero.pb .text{gap:24px;max-width:700px}
+.hero.pb .eyebrow{letter-spacing:.08em}
+.hero.pb p.lead{line-height:40px;width:670px;max-width:100%}
+.hero.pb .btn-row{gap:12px}
+.pb-intro{padding:64px 64px 0;display:flex;flex-direction:column;gap:8px}
+.pb-intro .eb{font-size:11px;line-height:15px;color:var(--textmuted);text-transform:uppercase}
+.pb-intro h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:32px;line-height:47px;margin:0}
+.pb-intro p{font-size:14px;line-height:21px;max-width:480px;margin:8px 0 0}
+.pb-cards{padding:32px 64px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pbcard{background:#fff;border:1px solid var(--border);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:16px;min-height:596px}
+.pbcard .im{height:180px;border-radius:8px;overflow:hidden;flex:none}
+.pbcard .im img{width:100%;height:100%;object-fit:cover}
+.pbcard h3{font-family:'Marcellus',serif;font-weight:400;font-size:20px;line-height:25px;margin:0}
+.pbcard .desc,.pbcard .hls{font-size:14px;line-height:21px;color:var(--textmuted);margin:0}
+.pbcard .desc{min-height:105px}
+.pbcard ol{margin:0;padding-left:22px}
+.pbcard .sp{flex:1}
+.pbcard .btn{align-self:flex-start}
+.pbpanel-wrap{padding:64px 64px 0}
+.pbpanel{display:flex;gap:48px;align-items:center;padding:48px;background:var(--navy-deep);border-radius:20px;color:var(--cream)}
+.pbpanel .t{flex:1;display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:0}
+.pbpanel .eb{font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.pbpanel h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:32px;line-height:37px;margin:0;color:var(--cream)}
+.pbpanel h2.tall{min-height:74px}
+.pbpanel p{font-size:16px;line-height:24px;margin:0;color:var(--cream)}
+.pbpanel>img{width:320px;height:192px;object-fit:cover;border-radius:20px;flex:none}
+.pbwhy{background:#f3e8d6;margin-top:64px;padding:0 64px 64px}
+.pbwhy .row{display:flex;gap:48px;align-items:flex-start}
+.pbwhy .row>img{width:480px;height:300px;margin-top:3px;object-fit:cover;border-radius:20px;flex:none}
+.pbwhy .t{flex:1;display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:0}
+.pbwhy h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:32px;line-height:37px;margin:0}
+.pbwhy .body{font-size:16px;line-height:24px;color:var(--textmuted)}
+.pbwhy ul{margin:0;padding-left:20px}
+.pbend{padding-bottom:64px}
+@media(max-width:1100px){
+.hero.pb{padding:40px 24px}.hero.pb .text{max-width:100%}.hero.pb p.lead{width:100%;line-height:1.35;font-size:20px}.hero.pb>.bg{background-position:70% 72.6%}
+.pb-intro{padding:40px 24px 0}.pb-cards{padding:24px 24px 0;grid-template-columns:minmax(0,1fr)}.pbcard{min-height:0}
+.pbpanel-wrap{padding:40px 24px 0}.pbpanel{flex-direction:column;align-items:stretch;padding:28px 20px}.pbpanel>img{width:100%;height:auto;aspect-ratio:320/192}.pbpanel h2.tall{min-height:0}
+.pbwhy{padding:0 24px 40px;margin-top:40px}.pbwhy .row{flex-direction:column;padding-top:24px}.pbwhy .row>img{width:100%;height:auto;aspect-ratio:480/300;margin:0}
+}
+.pb-intro p{min-height:63px}
+.pbcard .desc{height:105px;min-height:0}
+.pbcard{height:596px}
+.pbpanel-wrap.pbend{padding-top:0}
+@media(max-width:1100px){.pbcard{height:auto}.pbcard .desc{height:auto}.pb-intro p{min-height:0}}
+.pb-intro .eb{margin:0}.pb-intro h2{margin:0}
+.pbpanel .eb{line-height:21px;margin:0}
+.pb-intro p.eb{min-height:0}
