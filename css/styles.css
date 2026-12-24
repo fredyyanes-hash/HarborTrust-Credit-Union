@@ -258,3 +258,40 @@ a{color:inherit;text-decoration:none}
 .pb-intro .eb{margin:0}.pb-intro h2{margin:0}
 .pbpanel .eb{line-height:21px;margin:0}
 .pb-intro p.eb{min-height:0}
+
+/* ---- Business Banking (matches Figma 2.0) ---- */
+.hero.bb{align-items:flex-start;padding:113px 64px 0;min-height:488px}
+.hero.bb>.bg{background-size:cover;background-position:center 38.7%}
+.hero.bb .text{gap:24px;max-width:780px}
+.hero.bb p.lead{line-height:30px;width:771px;max-width:100%}
+.bb-intro{padding:21px 64px 0;display:flex;flex-direction:column}
+.bb-intro .eb{font-size:11px;line-height:15px;color:var(--textmuted);text-transform:uppercase;margin:0}
+.bb-intro h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:32px;line-height:47px;margin:0}
+.bb-intro p.in{font-size:14px;line-height:21px;margin:21px 0 0}
+.bb-cards{padding:28px 64px 0}
+.bb-cards .pbcard .desc{height:auto;min-height:0}
+.bb-cards .pbcard{height:596px}
+.bb-panel{padding:64px 64px 0}
+.bbwhy{padding:64px 64px 0}
+.bbwhy .row{display:flex;gap:48px;align-items:flex-start}
+.bbwhy .row>img{width:480px;height:300px;object-fit:cover;border-radius:20px;flex:none}
+.bbwhy .t{flex:1;display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding-top:10px;min-width:0}
+.bbwhy h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:32px;line-height:37px;margin:0}
+.bbwhy .body{font-size:16px;line-height:24px;color:var(--textmuted)}
+.bbwhy ul{margin:24px 0 0;padding-left:20px}
+.bb-help{padding:64px 64px 0}
+.bb-callout{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--accentink);border-radius:8px;padding:24px;min-height:98px}
+.bb-callout .ic{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center}
+.bb-callout .tx{flex:1;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:21px}
+.bb-callout .tx b{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.04em}
+.bb-callout .tx span{display:block}
+.bb-callout .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.bb-end{padding:64px 64px 64px}
+.bb-end .pbpanel{margin:0}
+@media(max-width:1100px){
+.hero.bb{padding:40px 24px}.hero.bb p.lead{width:100%;font-size:20px;line-height:1.35}.hero.bb>.bg{background-position:68% 38.7%}
+.bb-intro{padding:32px 24px 0}.bb-cards{padding:24px 24px 0}.bb-cards .pbcard{height:auto}
+.bb-panel{padding:40px 24px 0}.bbwhy{padding:40px 24px 0}.bbwhy .row{flex-direction:column}.bbwhy .row>img{width:100%;height:auto;aspect-ratio:480/300}.bbwhy .t{padding-top:0}
+.bb-help{padding:40px 24px 0}.bb-callout{flex-wrap:wrap}.bb-callout .btns{justify-content:flex-start}
+.bb-end{padding:40px 24px}
+}
