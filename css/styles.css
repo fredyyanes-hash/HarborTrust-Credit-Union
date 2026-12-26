@@ -1135,3 +1135,22 @@ body.lc-lock{overflow:hidden}
 @media(max-width:700px){.ct-band2{padding:28px 20px;gap:24px}.ct-band2 .pic{height:180px}}
 .ct-crumb strong{letter-spacing:.08em}
 .ct-crumb span{background:rgba(26,36,51,.4)}
+/* Application forms (Figma 1.x / 2.x / 3.2.1) */
+.apf{padding:16px 64px 143px}
+.apf .ap-crumb{position:static;color:#1f271b;margin-bottom:83px}
+.apf .ap-crumb a{color:#1f271b}.apf .ap-crumb a:first-child{color:#ee964b}.apf .ap-crumb a:hover{color:#19647e}
+.apf .ap-crumb span{background:rgba(26,36,51,.4)}
+.apf .ap-crumb strong{letter-spacing:.08em;color:#1f271b}
+.apf .mf-in{margin-top:0}
+.apf .mf-card .field{display:flex;flex-direction:column;gap:8px}
+.apf .field label:not(.ck):not(.rd):not(.dz){font-size:14px;line-height:17px;color:var(--text)}
+.apf .field input[type=text],.apf .field input[type=email]{height:48px;padding:0 16px;border:1px solid var(--border);border-radius:8px;background:#fff;font:inherit;font-size:14px;color:var(--text);width:100%}
+.apf .sel select:valid{color:var(--text)}
+.apf .sh .h,.apf .sh p{font-size:14px}
+.apf .consent{margin:0;font-size:11px;line-height:15px;color:var(--textmuted)}
+.apf .ck{align-items:flex-start;min-height:44px;padding-top:10px}
+.apf .ck>span:last-child{padding-top:3px}
+.apf .field .errtxt{display:none;font-size:11px;line-height:13px;color:#b3261e}.apf .field.err .errtxt{display:block}
+.apf .field.err .ci{border-color:#b3261e}
+.apf .ap .grp{gap:0}.apf .field[data-radio] .grp{gap:24px}
+@media(max-width:700px){.apf{padding:16px 20px 64px}.apf .ap-crumb{margin-bottom:40px;flex-wrap:wrap}.apf .mf-card{padding:20px}.apf .r2,.apf .r3{grid-template-columns:1fr}.apf h1{font-size:32px;line-height:46px}}
