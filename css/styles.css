@@ -1256,3 +1256,17 @@ body.lock{overflow:hidden}
  html.px-on .band .pic img{position:absolute;left:0;top:calc(-1*var(--pxe-i));width:100%;height:calc(100% + 2*var(--pxe-i));will-change:transform}
 }
 @media(min-width:1101px){html.px-on .ca-hero .ph,html.px-on .lc-hero .ph{inset:calc(-1*var(--pxe)) 0;will-change:transform}}
+
+/* nav dropdown: fade + rise on open, quick sink on close, staggered items (desktop) */
+.navlinks .tab::after{transition:background-color .18s ease}
+@media(min-width:1101px){
+ .dd{display:block!important;visibility:hidden;opacity:0;pointer-events:none;transform:translate3d(0,10px,0) scale(.985);transform-origin:50% 0;
+  transition:opacity .14s ease-in .1s,transform .14s ease-in .1s,visibility 0s linear .24s}
+ .ddb>*{opacity:0;transform:translate3d(0,6px,0);transition:opacity .12s ease-in .1s,transform .12s ease-in .1s}
+ @media(hover:hover){.navlinks:not(.noh) .ni:hover .dd{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .2s ease-out,transform .26s cubic-bezier(.16,1,.3,1),visibility 0s}
+  .navlinks:not(.noh) .ni:hover .ddb>*{opacity:1;transform:none;transition:opacity .22s ease-out var(--d,.04s),transform .28s cubic-bezier(.16,1,.3,1) var(--d,.04s)}}
+ .navlinks:not(.noh) .ni.open .dd{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .2s ease-out,transform .26s cubic-bezier(.16,1,.3,1),visibility 0s}
+ .navlinks:not(.noh) .ni.open .ddb>*{opacity:1;transform:none;transition:opacity .22s ease-out var(--d,.04s),transform .28s cubic-bezier(.16,1,.3,1) var(--d,.04s)}
+ .ddb>*:nth-child(1){--d:.04s}.ddb>*:nth-child(2){--d:.06s}.ddb>*:nth-child(3){--d:.085s}.ddb>*:nth-child(4){--d:.11s}.ddb>*:nth-child(5){--d:.135s}.ddb>*:nth-child(6){--d:.16s}.ddb>*:nth-child(7){--d:.185s}.ddb>*:nth-child(n+8){--d:.21s}
+}
+@media(prefers-reduced-motion:reduce){.dd,.ddb>*{transform:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
