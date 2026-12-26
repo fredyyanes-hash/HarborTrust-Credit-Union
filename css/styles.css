@@ -1154,3 +1154,12 @@ body.lc-lock{overflow:hidden}
 .apf .field.err .ci{border-color:#b3261e}
 .apf .ap .grp{gap:0}.apf .field[data-radio] .grp{gap:24px}
 @media(max-width:700px){.apf{padding:16px 20px 64px}.apf .ap-crumb{margin-bottom:40px;flex-wrap:wrap}.apf .mf-card{padding:20px}.apf .r2,.apf .r3{grid-template-columns:1fr}.apf h1{font-size:32px;line-height:46px}}
+
+/* P.2 "Are you a member?" pop-up */
+.modal .box.mp{max-width:480px;padding:32px;border:1px solid #e2d3ba;border-radius:20px;align-items:flex-start;gap:16px}
+.mp .mp-i{width:64px;height:64px;color:#4a8c5b;flex:none}
+.mp .mp-t{margin:0;font:400 24px/30px Marcellus,serif;color:#1f271b}
+.mp p{margin:0;font:400 14px/20px Carme,sans-serif;color:#4f5a52}
+.mp .btn{width:auto}
+.mp .btn.btn-secondary{border:2px solid #19647e;background:#fff;color:#19647e}
+@media(max-width:700px){.modal .box.mp{padding:24px}.mp .btn{width:100%;justify-content:center}}

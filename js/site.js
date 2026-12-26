@@ -79,3 +79,20 @@ document.querySelectorAll('form[data-demo]').forEach(function(f){f.setAttribute(
   document.addEventListener('click',function(e){if(!links.contains(e.target))closeAll();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=links.querySelector('.ni.open'),inside=links.contains(document.activeElement);closeAll();links.classList.add('noh');if(inside){var ao=document.activeElement.closest('.ni');if(ao)ao.querySelector('.tab').focus();}}});
 })();
+
+/* "Are you a member?" gate for application links, and carrying the chosen application through log in / membership */
+(function(){
+var KEY='htNext',OK=/^apply-[a-z-]+\.html$/;
+function get(){try{var v=sessionStorage.getItem(KEY);return v&&OK.test(v)?v:''}catch(e){return ''}}
+function set(v){try{v?sessionStorage.setItem(KEY,v):sessionStorage.removeItem(KEY)}catch(e){}}
+var mp=document.getElementById('member-prompt');
+document.querySelectorAll('a[data-member]').forEach(function(a){a.addEventListener('click',function(e){
+  var t=(a.getAttribute('href')||'').split('#')[0];if(!OK.test(t)||!mp)return;
+  e.preventDefault();set(t);mp.classList.add('open');var y=document.getElementById('mp-yes');if(y)y.focus()})});
+if(mp)mp.addEventListener('click',function(e){if(e.target===mp||e.target.closest('.x'))set('')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mp&&mp.classList.contains('open'))set('')});
+var next=get(),path=location.pathname.split('/').pop();
+if(path==='login.html'&&next)document.querySelectorAll('form[data-demo]').forEach(function(f){f.dataset.next=next});
+if(path==='membership-details.html'&&next){var d=document.querySelector('#mf-done .btn');if(d){d.setAttribute('href',next);d.textContent='Continue to Your Application'}}
+if(OK.test(path))set('');
+})();
