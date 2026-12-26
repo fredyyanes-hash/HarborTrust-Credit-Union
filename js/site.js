@@ -173,3 +173,13 @@ function upd(){tick=false;var vh=window.innerHeight,w=window.innerWidth;
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
 })();
+
+/* leadership cards: tap to flip on touch devices */
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.ab-lead'));if(!cards.length)return;
+var touch=window.matchMedia&&matchMedia('(hover:none)').matches;
+cards.forEach(function(c){
+ if(touch)c.addEventListener('click',function(){var on=!c.classList.contains('flip');cards.forEach(function(x){x.classList.remove('flip')});c.classList.toggle('flip',on)});
+ c.addEventListener('keydown',function(e){if(e.key==='Escape'){c.blur();c.classList.remove('flip')}if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();c.classList.toggle('flip')}});
+});
+})();

@@ -1270,3 +1270,25 @@ body.lock{overflow:hidden}
  .ddb>*:nth-child(1){--d:.04s}.ddb>*:nth-child(2){--d:.06s}.ddb>*:nth-child(3){--d:.085s}.ddb>*:nth-child(4){--d:.11s}.ddb>*:nth-child(5){--d:.135s}.ddb>*:nth-child(6){--d:.16s}.ddb>*:nth-child(7){--d:.185s}.ddb>*:nth-child(n+8){--d:.21s}
 }
 @media(prefers-reduced-motion:reduce){.dd,.ddb>*{transform:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* leadership cards: flip to reveal the bio */
+.ab-leads{perspective:1200px}
+.ab-lead{position:relative;padding:0;background:none;border-radius:8px;outline:none;cursor:default}
+.ab-lead .fl{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.2,.2,1)}
+.ab-lead .ft,.ab-lead .bk{border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ab-lead .ft{background:#fff;padding:24px;display:flex;flex-direction:column;gap:24px;height:100%;box-sizing:border-box}
+.ab-lead .bk{position:absolute;inset:0;transform:rotateY(180deg);background:#ee964b;color:#1f271b;padding:32px 24px;display:flex;flex-direction:column;gap:20px;overflow:auto;box-sizing:border-box}
+.ab-lead .bk h3{margin:0 0 6px;color:#1f271b}
+.ab-lead .bk .rl{margin:0;font:700 12px/18px 'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1f271b}
+.ab-lead .bk .bio{margin:0;font-size:14px;line-height:22px;color:#1f271b}
+@media(hover:hover){.ab-lead:hover .fl{transform:rotateY(180deg)}}
+.ab-lead:focus-within .fl,.ab-lead.flip .fl{transform:rotateY(180deg)}
+.ab-lead:focus-visible{outline:3px solid #19647e;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ .ab-lead .fl{transform:none!important;transform-style:flat;transition:none}
+ .ab-lead .ft,.ab-lead .bk{backface-visibility:visible;transition:opacity .2s ease}
+ .ab-lead .bk{transform:none;opacity:0;pointer-events:none}
+ .ab-lead:hover .ft,.ab-lead:focus-within .ft,.ab-lead.flip .ft{opacity:0}
+ .ab-lead:hover .bk,.ab-lead:focus-within .bk,.ab-lead.flip .bk{opacity:1}
+}
+@media(max-width:700px){.ab-lead .ft{height:auto}.ab-lead .bk{min-height:100%}}
