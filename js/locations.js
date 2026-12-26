@@ -1,48 +1,66 @@
 (function(){
 var LC=window.LC;if(!LC)return;
-var locs={};LC.locs.forEach(function(l){locs[l.id]=l});
-var MI=0.0038; /* sample scale: map pixels to miles */
-var map=document.getElementById('lc-map'),cards=document.getElementById('lc-cards'),msg=document.getElementById('lc-msg'),you=document.getElementById('lc-you');
-var modal=document.getElementById('lc-modal'),box=modal.querySelector('.lc-box'),last=null,center=null;
+var locs={},ids=[];LC.locs.forEach(function(l){locs[l.id]=l;ids.push(l.id)});
+var MI=0.0038; /* sample scale: map pixels (1312x480 space) to miles */
+var DEF=[560,290],center=DEF,qIds=null,flt={atm:false,branch:false,open:false,dep:false},searched=false;
+var map=document.getElementById('lc-map'),list=document.getElementById('lc-cards'),msg=document.getElementById('lc-msg'),you=document.getElementById('lc-you'),empty=document.getElementById('lc-empty');
+var modal=document.getElementById('lc-modal'),box=modal.querySelector('.lc-box'),last=null,curId=null;
 function pin(id){return map.querySelector('.lc-pin[data-id="'+id+'"]')}
-function card(id){return cards.querySelector('.lc-card[data-id="'+id+'"]')}
-function hi(id,on){var p=pin(id),c=card(id);if(p)p.classList.toggle('hi',on);if(c)c.classList.toggle('hi',on)}
-Object.keys(locs).forEach(function(id){
-  [pin(id),card(id)].forEach(function(el){if(!el)return;el.addEventListener('mouseenter',function(){hi(id,true)});el.addEventListener('mouseleave',function(){hi(id,false)});el.addEventListener('focusin',function(){hi(id,true)});el.addEventListener('focusout',function(){hi(id,false)})});
+function card(id){return list.querySelector('.lrc[data-id="'+id+'"]')}
+function dist(id){var l=locs[id];return Math.hypot(l.x-center[0],l.y-center[1])*MI}
+function isOpen(l,d){if(l.s==='a')return true;var day=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+  if(day>=1&&day<=5)return h>=9&&h<17;if(day===6&&l.s==='bs')return h>=9&&h<13;return false}
+function say(t,err){msg.textContent=t;msg.className='lc-msg'+(err?' err':'')}
+function render(announce){
+  var now=new Date(),vis=ids.filter(function(id){var l=locs[id];
+    if(qIds&&qIds.indexOf(id)<0)return false;
+    if(flt.atm!==flt.branch&&((flt.atm&&l.t!=='atm')||(flt.branch&&l.t!=='branch')))return false;
+    if(flt.open&&!isOpen(l,now))return false;if(flt.dep&&!l.dep)return false;return true});
+  vis.sort(function(a,b){return dist(a)-dist(b)});
+  ids.forEach(function(id){var on=vis.indexOf(id)>-1;card(id).hidden=!on;pin(id).hidden=!on;
+    var c=card(id);c.querySelector('.dist').textContent=dist(id).toFixed(1)<0.1?'0.1 mi':dist(id).toFixed(1)+' mi';
+    c.querySelector('.st').textContent=isOpen(locs[id],now)?' · Open now':' · Closed now';c.querySelector('.st').className='st '+(isOpen(locs[id],now)?'o':'c')});
+  vis.forEach(function(id){list.insertBefore(card(id),empty)});
+  empty.hidden=vis.length>0;
+  if(announce)say(announce);else if(!searched)say('Showing '+(vis.length===6?'all 6':vis.length)+' location'+(vis.length===1?'':'s')+'.');
+  return vis;
+}
+function hi(id,on,scroll){var p=pin(id),c=card(id);p.classList.toggle('hi',on);c.classList.toggle('hi',on);
+  if(on&&scroll&&!c.hidden){var top=c.offsetTop-list.offsetTop;if(top<list.scrollTop||top+c.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTo({top:top-8,behavior:'smooth'})}}
+ids.forEach(function(id){
+  pin(id).addEventListener('mouseenter',function(){hi(id,true,true)});pin(id).addEventListener('mouseleave',function(){hi(id,false)});
+  pin(id).addEventListener('focus',function(){hi(id,true,true)});pin(id).addEventListener('blur',function(){hi(id,false)});
+  card(id).addEventListener('mouseenter',function(){hi(id,true)});card(id).addEventListener('mouseleave',function(){hi(id,false)});
+  card(id).addEventListener('focusin',function(){hi(id,true)});card(id).addEventListener('focusout',function(){hi(id,false)});
   pin(id).addEventListener('click',function(){open(id,pin(id))});
   card(id).querySelector('[data-open-loc]').addEventListener('click',function(e){open(id,e.currentTarget)});
+  card(id).querySelector('[data-dir]').addEventListener('click',function(e){open(id,e.currentTarget);directions()});
 });
-/* filters */
-var filt='all';
 document.querySelectorAll('.lc-f').forEach(function(b){b.addEventListener('click',function(){
-  filt=b.getAttribute('data-f');document.querySelectorAll('.lc-f').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
-  Object.keys(locs).forEach(function(id){var show=filt==='all'||locs[id].t===filt;pin(id).hidden=!show;card(id).hidden=!show});
-  var n=Object.keys(locs).filter(function(id){return filt==='all'||locs[id].t===filt}).length;
-  msg.textContent='Showing '+n+(filt==='all'?' locations.':(filt==='branch'?' branches.':' ATMs.'));msg.className='lc-msg';
+  var k=b.getAttribute('data-f');flt[k]=!flt[k];b.classList.toggle('on',flt[k]);b.setAttribute('aria-pressed',flt[k]);searched=false;
+  var n=render().length;say('Showing '+n+' location'+(n===1?'':'s')+'.');
 })});
-/* search (sample data: no real geocoding) */
-function dist(id){var l=locs[id];return Math.hypot(l.x-center[0],l.y-center[1])*MI}
-function sortBy(){
-  var ids=Object.keys(locs).sort(function(a,b){return dist(a)-dist(b)});
-  ids.forEach(function(id){var c=card(id);cards.appendChild(c);var d=dist(id);c.querySelector('.dist').textContent=(d<0.1?'0.1':d.toFixed(1))+' mi away'});
-  you.hidden=false;you.style.left=(center[0]/1312*100)+'%';you.style.top=(center[1]/480*100)+'%';
-  return ids[0];
-}
-function show(m,err){msg.textContent=m;msg.className='lc-msg'+(err?' err':'')}
+function place(c){you.hidden=false;you.style.left=(c[0]/1312*100)+'%';you.style.top=((c[1]+20)/480*100)+'%'}
 document.getElementById('lc-form').addEventListener('submit',function(e){
-  e.preventDefault();var inp=document.getElementById('lc-zip'),z=inp.value.trim();
-  if(!/^\d{5}$/.test(z)){inp.setAttribute('aria-invalid','true');show('Please enter a 5-digit ZIP code.',true);return}
-  inp.removeAttribute('aria-invalid');
-  if(!LC.zips[z]){show('This prototype has sample data for Orlando-area ZIP codes only (try 32801, 32789 or 32814). Showing all locations.',true);return}
-  center=LC.zips[z];var n=sortBy();show('Showing locations near '+z+'. Closest: '+locs[n].name.replace('HarborTrust – ','')+', '+dist(n).toFixed(1)+' mi away.');
-  pin(n).classList.add('hi');setTimeout(function(){pin(n).classList.remove('hi')},1800);
+  e.preventDefault();var inp=document.getElementById('lc-q'),q=inp.value.trim(),ql=q.toLowerCase();inp.removeAttribute('aria-invalid');
+  if(!q){center=DEF;qIds=null;you.hidden=true;searched=false;render();return}
+  if(/^\d+$/.test(q)){
+    if(!/^\d{5}$/.test(q)){inp.setAttribute('aria-invalid','true');say('Please enter a 5-digit ZIP code.',true);return}
+    if(!LC.zips[q]){inp.setAttribute('aria-invalid','true');say('This prototype has sample data for Orlando-area ZIP codes only (try 32801, 32789 or 32814).',true);return}
+    center=LC.zips[q];qIds=null;place(center);searched=true;var v=render();
+    say('Showing locations near '+q+'. Closest: '+(v[0]?locs[v[0]].name.replace('HarborTrust – ','')+', '+dist(v[0]).toFixed(1)+' mi':'none with these filters')+'.');return}
+  var m=ids.filter(function(id){return (locs[id].name+' '+locs[id].addr).toLowerCase().indexOf(ql)>-1});
+  if(!m.length){inp.setAttribute('aria-invalid','true');qIds=null;searched=true;render();say('No sample locations match \\u201c'+q+'\\u201d. Try Orlando, Winter Park, Maitland or a street name.',true);return}
+  qIds=m;center=[m.reduce(function(s,id){return s+locs[id].x},0)/m.length,m.reduce(function(s,id){return s+locs[id].y},0)/m.length];place(center);searched=true;
+  var v=render();say(m.length+' location'+(m.length===1?'':'s')+' match \\u201c'+q+'\\u201d.'+(v.length<m.length?' Some are hidden by your filters.':''));
 });
 document.getElementById('lc-loc').addEventListener('click',function(){
-  center=[560,250];document.getElementById('lc-zip').value='';var n=sortBy();show('Using a sample location for this prototype (your real location is not requested). Closest: '+locs[n].name.replace('HarborTrust – ','')+'.');
+  center=[560,250];qIds=null;document.getElementById('lc-q').value='';place(center);searched=true;var v=render();
+  say('Using a sample location for this prototype (your real location is not requested). Closest: '+(v[0]?locs[v[0]].name.replace('HarborTrust – ',''):'none')+'.');
 });
 /* details pop-up (Figma P.8) */
 function open(id,from){
-  var l=locs[id];last=from||document.activeElement;
+  var l=locs[id];last=from||document.activeElement;curId=id;
   document.getElementById('lc-m-type').textContent=l.t==='branch'?'BRANCH':'ATM';
   document.getElementById('lc-m-t').textContent=l.name;
   document.getElementById('lc-m-d').innerHTML=[l.addr,l.phone,l.hours].map(function(s){return '<span>'+s+'</span>'}).join('');
@@ -50,10 +68,11 @@ function open(id,from){
   if(l.t==='branch'){a.textContent='Book An Appointment';a.setAttribute('href','appointment.html')}else{a.textContent='Contact Support';a.setAttribute('href','contact.html')}
   document.getElementById('lc-m-n').textContent='';
   modal.hidden=false;document.body.classList.add('lc-lock');
-  Object.keys(locs).forEach(function(k){var p=pin(k);p.classList.toggle('sel',k===id)});
+  ids.forEach(function(k){pin(k).classList.toggle('sel',k===id);card(k).classList.toggle('sel',k===id)});
   setTimeout(function(){box.focus()},0);
 }
-function close(){modal.hidden=true;document.body.classList.remove('lc-lock');Object.keys(locs).forEach(function(k){pin(k).classList.remove('sel')});if(last&&last.focus)last.focus()}
+function close(){modal.hidden=true;document.body.classList.remove('lc-lock');ids.forEach(function(k){pin(k).classList.remove('sel');card(k).classList.remove('sel')});if(last&&last.focus)last.focus()}
+function directions(){var l=locs[curId];document.getElementById('lc-m-n').textContent='Prototype: in the live site, directions to '+l.addr+' would open in your maps app.'}
 modal.addEventListener('click',function(e){if(e.target===modal||e.target.closest('.lc-x'))close()});
 document.addEventListener('keydown',function(e){
   if(modal.hidden)return;
@@ -62,8 +81,6 @@ document.addEventListener('keydown',function(e){
     if(e.shiftKey&&(document.activeElement===first||document.activeElement===box)){e.preventDefault();lastEl.focus()}
     else if(!e.shiftKey&&document.activeElement===lastEl){e.preventDefault();first.focus()}}
 },true);
-document.getElementById('lc-m-dir').addEventListener('click',function(){
-  var l=locs[Object.keys(locs).filter(function(k){return pin(k).classList.contains('sel')})[0]];
-  document.getElementById('lc-m-n').textContent='Prototype: in the live site, directions to '+l.addr+' would open in your maps app.';
-});
+document.getElementById('lc-m-dir').addEventListener('click',directions);
+render();
 })();
