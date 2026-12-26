@@ -34,7 +34,10 @@ if(file){var def=dzt.textContent;
  file.addEventListener('change',pick);
  ['dragenter','dragover'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add('drag')})});
  ['dragleave','drop'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove('drag');if(n==='drop'&&e.dataTransfer&&e.dataTransfer.files.length){try{file.files=e.dataTransfer.files}catch(x){}pick()}})})}
+/* DEMO MODE: set to false to enforce required fields and formats on Submit */
+var DEMO=true;
 f.addEventListener('submit',function(e){e.preventDefault();var first=null;
+ if(DEMO){f.querySelectorAll('.field').forEach(function(w){setErr(w,false)});var dm=document.getElementById('ap-done');dm.classList.add('open');var db=dm.querySelector('.btn');if(db)db.focus();return}
  var bt=(f.querySelector('input[name=fund]:checked')||{}).value==='Bank Transfer';
  f.querySelectorAll('.field').forEach(function(w){
   var need=w.hasAttribute('data-req'),bank=w.hasAttribute('data-bt');

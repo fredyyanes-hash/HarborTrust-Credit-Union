@@ -1063,7 +1063,7 @@ body.lc-lock{overflow:hidden}
 .mf-card .btn.btn-secondary{border:1px solid #19647e;background:#fff;color:#19647e}
 .ap .sel .cart{width:16px;height:16px;margin-top:-8px}
 /* Contact Support (Figma D.0) */
-.ct{background:#faf2e6;padding:24px 64px 64px;display:flex;flex-direction:column;gap:48px}
+.ctp{background:#faf2e6;padding:24px 64px 64px;display:flex;flex-direction:column;gap:48px}
 .ct-eb{margin:0;font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;line-height:21px;letter-spacing:.1em;color:#f4d35e}.ct-eb.dk{color:var(--text)}.ct-eb.y{color:#f4d35e}
 .ct-in{max-width:786px;display:flex;flex-direction:column;gap:16px}
 .ct-in h1{margin:0;font-family:'Oswald',sans-serif;font-weight:700;font-size:32px;line-height:47px;color:var(--text)}
@@ -1117,7 +1117,7 @@ body.lc-lock{overflow:hidden}
 .dd a:active{background:#d4efef}
 .dd a:focus-visible{outline:2px solid #19647e;outline-offset:-2px}
 /* Contact Support: breadcrumb (Figma) + CTA Band (text + image) component */
-.ct{padding-top:16px}
+.ctp{padding-top:16px}
 .ct-crumb{position:static;color:#1f271b;margin-bottom:-21px}
 .ct-crumb a{color:#ee964b}.ct-crumb a:hover{color:#d97e2f}
 .ct-crumb span{background:#1a2433}
@@ -1163,3 +1163,7 @@ body.lc-lock{overflow:hidden}
 .mp .btn{width:auto}
 .mp .btn.btn-secondary{border:2px solid #19647e;background:#fff;color:#19647e}
 @media(max-width:700px){.modal .box.mp{padding:24px}.mp .btn{width:100%;justify-content:center}}
+
+/* breadcrumbs: current page label at 8% letter-spacing (Figma) */
+.pc-crumb strong,.cp-crumb strong{letter-spacing:.08em}
+.cp-crumb span{background:rgba(26,36,51,.4)}
