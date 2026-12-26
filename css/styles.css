@@ -594,3 +594,8 @@ a{color:inherit;text-decoration:none}
 .pc-main .pc-acc.bcx .pc-cards{margin-top:40px}
 @media(max-width:700px){.pc-bgrid.two{grid-template-columns:1fr}}
 .hero.bc .text{padding-top:0}
+/* Business Savings (Figma 2.2) */
+.pc-sec.bsx .pc-callout{margin-top:24px}
+.pc-sec.bsx{margin-bottom:0}
+.pc-main .pc-acc.bsx2{margin-top:0}
+.pc-main .pc-acc.bsx2 .pc-cards{margin-top:32px}
