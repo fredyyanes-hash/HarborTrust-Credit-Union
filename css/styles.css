@@ -720,3 +720,12 @@ a{color:inherit;text-decoration:none}
 .lp-band .body-lg+.body-lg{margin-top:16px}
 @media(max-width:1100px){.lp-hero{height:auto;display:flex;flex-direction:column}.lp-hero .ph{position:relative;order:2;width:100%;height:260px;-webkit-mask-image:none;mask-image:none;background-position:60% center}.lp-hero .ov{display:none}.lp-hero .pc-crumb{position:relative;order:0;margin:0;padding:20px 24px 0;left:0;top:0}.lp-hero .tx{order:1;position:relative;left:0;top:0;width:auto;padding:16px 24px 32px}.lp-hero h1{font-size:34px;line-height:44px}.lp-cards,.lp-tcs{grid-template-columns:1fr}}
 @media(min-width:1101px){.lp-hero .tx{width:700px}.lp-hero h1{white-space:nowrap;margin-bottom:10px}.lp-hero .tx p:not(.eb){max-width:680px}.lp-hero{min-height:488px}}
+/* Hero updates from Figma (4.1 photo 853px right-aligned; 4.2 full-width photo) */
+@media(min-width:1101px){
+.sc-hero .ph{width:853px;background-position:center}
+.sc-hero .tx p:not(.eb){max-width:489px}
+.lp-hero .ph{width:100%;-webkit-mask-image:none;mask-image:none;background-position:center}
+.lp-hero .tx{top:111px;width:760px}
+.lp-hero .tx p:not(.eb){font-size:16px;line-height:20px;max-width:541px;margin:0 0 10px}
+.lp-hero .btn{margin-top:16px}
+}
