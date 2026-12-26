@@ -1116,10 +1116,20 @@ body.lc-lock{overflow:hidden}
 .dd a.cur,.dd a:hover,.dd a.ddh:hover{color:#19647e}
 .dd a:active{background:#d4efef}
 .dd a:focus-visible{outline:2px solid #19647e;outline-offset:-2px}
-/* Contact Support: eyebrow letter-spacing 8% (Figma) + band image */
+/* Contact Support: breadcrumb (Figma) + CTA Band (text + image) component */
+.ct{padding-top:16px}
+.ct-crumb{position:static;color:#1f271b;margin-bottom:-21px}
+.ct-crumb a{color:#ee964b}.ct-crumb a:hover{color:#d97e2f}
+.ct-crumb span{background:#1a2433}
+.ct-crumb strong{color:#1f271b}
 .ct-eb{letter-spacing:.08em}
-.ct-band{flex-direction:row;align-items:stretch;justify-content:space-between;padding:0;overflow:hidden;gap:0}
-.ct-bl{padding:48px;display:flex;flex-direction:column;align-items:flex-start;gap:24px;flex:1 1 auto}
-.ct-bi{flex:0 0 520px;width:520px;object-fit:cover;display:block}
-@media(max-width:1100px){.ct-band{flex-direction:column}.ct-bi{flex:none;width:100%;height:240px}}
-@media(max-width:700px){.ct-bl{padding:28px 20px}.ct-bi{height:180px}}
+.ct-band2{background:#1f271b;border-radius:20px;padding:48px;gap:48px;align-items:center}
+.ct-band2 .t{gap:16px;max-width:816px}
+.ct-band2 .ct-eb{margin:0;font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;line-height:21px;color:#f4d35e}
+.ct-band2 .h2{margin:0;font-family:'Oswald',sans-serif;font-weight:700;font-size:32px;line-height:37px;color:#faf2e6}
+.ct-band2 .ct-bp{margin:0;font-size:16px;line-height:24px;color:#faf2e6}
+.ct-band2 .btn{display:inline-flex;align-items:center;gap:8px}
+.ct-band2 .pic{width:320px;height:192px;border-radius:20px;overflow:hidden;flex:none}
+.ct-band2 .pic img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:1100px){.ct-band2{flex-direction:column;align-items:flex-start}.ct-band2 .pic{width:100%}}
+@media(max-width:700px){.ct-band2{padding:28px 20px;gap:24px}.ct-band2 .pic{height:180px}}
