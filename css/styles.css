@@ -1097,3 +1097,22 @@ body.lc-lock{overflow:hidden}
 .ct-band .btn{display:inline-flex;align-items:center;gap:10px}
 @media(max-width:1100px){.ct{padding:24px 32px 56px}.ct-top{grid-template-columns:1fr}.ct-cards{grid-template-columns:1fr}.ct-hrs{padding:32px}.ct-hrs ul{padding:0}}
 @media(max-width:700px){.ct{padding:16px 20px 48px}.ct-nss{padding:20px}.ct-tips{grid-template-columns:1fr}.ct-band{padding:28px 20px}.ct-ph,.ct-num{font-size:28px}}
+/* Navigation states (Figma "Navigation states" + Nav Tab / Nav Dropdown Item components) */
+.navlinks .tab::after{bottom:6px}
+.navlinks .ni:hover>.tab::after{background:#ee964b}
+.navlinks .ni.open>.tab::after{background:#19647e}
+.navlinks .ni.open>.tab,.navlinks .ni:hover>.tab{color:var(--text)}
+.navlinks .tab.on,.navlinks .ni.open>.tab.on{color:#19647e}
+.navlinks .tab.on::after{background:transparent}
+.navlinks .ni:hover>.tab.on::after{background:#ee964b}.navlinks .ni.open>.tab.on::after{background:#19647e}
+.navlinks .tab:focus-visible{outline:2px solid #19647e;outline-offset:0;border-radius:4px}
+.dd{padding-top:16px}
+.ddb{gap:4px;box-shadow:0 4px 14px rgba(31,39,27,.14)}
+.dd a{padding:4px 12px;line-height:22px;border-radius:4px}
+.dd a.ddh{padding:8px 12px 4px;line-height:21px}
+.dd a.ddh+.ddv{height:1px;margin:4px 12px;background:var(--border)}
+.dd a.cur{padding-left:12px}
+.dd a.cur::before{top:0;bottom:0;width:3px;border-radius:0}
+.dd a.cur,.dd a:hover,.dd a.ddh:hover{color:#19647e}
+.dd a:active{background:#d4efef}
+.dd a:focus-visible{outline:2px solid #19647e;outline-offset:-2px}
