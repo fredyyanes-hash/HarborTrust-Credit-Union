@@ -96,3 +96,58 @@ if(path==='login.html'&&next)document.querySelectorAll('form[data-demo]').forEac
 if(path==='membership-details.html'&&next){var d=document.querySelector('#mf-done .btn');if(d){d.setAttribute('href',next);d.textContent='Continue to Your Application'}}
 if(OK.test(path))set('');
 })();
+
+/* UX layer: login drawer, leaving-site notice, header + progress, scroll reveal */
+(function(){
+var root=document.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var path=location.pathname.split('/').pop()||'index.html';
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+var FOCUS='a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
+
+/* 1. login drawer (not on the full login page) */
+var dr=$('#login-drawer'),lastFocus=null;
+function drOpen(trigger){if(!dr)return;lastFocus=trigger||document.activeElement;
+  var nx=null;try{nx=sessionStorage.getItem('htNext')}catch(e){}
+  var f=$('form',dr);if(f){if(nx&&/^apply-[a-z-]+\.html$/.test(nx))f.dataset.next=nx;else delete f.dataset.next}
+  dr.classList.add('open');dr.setAttribute('aria-hidden','false');document.body.classList.add('lock');
+  var n=document.querySelector('.nav');if(n)n.classList.remove('open');
+  setTimeout(function(){var i=$('#ld-u');if(i)i.focus()},reduce?0:60)}
+function drClose(){if(!dr||!dr.classList.contains('open'))return;dr.classList.remove('open');dr.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+if(dr&&path!=='login.html'){
+  $$('.nav a[href="login.html"]').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();drOpen(a)})});
+  dr.addEventListener('click',function(e){if(e.target===dr||e.target.closest('.dr-x'))drClose()});
+  dr.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=$$(FOCUS,dr).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+}
+/* 2. leaving-site notice */
+var lm=$('#leave-modal');
+function isExt(a){var h=a.getAttribute('href')||'';if(a.hasAttribute('data-ext'))return true;if(!/^https?:\/\//i.test(h))return false;try{return new URL(h).hostname!==location.hostname}catch(e){return false}}
+if(lm)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!isExt(a)||a.closest('#leave-modal'))return;if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();var u;try{u=new URL(a.href)}catch(x){return}
+  $('#lv-go').href=u.href;$('#lv-u').textContent=u.hostname.replace(/^www\./,'');lm.classList.add('open');$('#lv-go').focus()});
+if(lm){$('#lv-back').addEventListener('click',function(){lm.classList.remove('open')});$('#lv-go').addEventListener('click',function(){lm.classList.remove('open')})}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')drClose()});
+
+/* 7. header: utility bar scrolls away, main nav stays; progress line */
+var util=$('.utility'),nav=$('.nav'),bar=$('.rd-prog i'),barWrap=$('.rd-prog'),tick=false;
+function measure(){var h=util&&util.offsetParent!==null?util.offsetHeight:0;root.style.setProperty('--util-h',h+'px')}
+function onScroll(){tick=false;var y=window.pageYOffset,h=document.documentElement.scrollHeight-window.innerHeight;
+  if(nav)nav.classList.toggle('stuck',y>(parseInt(getComputedStyle(root).getPropertyValue('--util-h'))||0)+2);
+  if(bar){var p=h>0?Math.min(1,Math.max(0,y/h)):0;bar.style.transform='scaleX('+p+')';barWrap.classList.toggle('on',y>8&&h>window.innerHeight*0.6)}}
+measure();onScroll();
+window.addEventListener('resize',function(){measure();onScroll()});
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+/* 6. scroll reveal (once; off for reduced motion) */
+if(!reduce&&'IntersectionObserver' in window){
+  var main=$('main'),items=[];
+  if(main){$$(':scope > *',main).forEach(function(el,i){
+    if(i===0||el.classList.contains('modal')||!el.children.length)return;
+    if(/(^|-)main$|^ctp$/.test(el.className.split(' ')[0])&&el.className.split(' ')[0]!=='lc-main'){$$(':scope > *',el).forEach(function(c){if(c.children.length&&!c.classList.contains('modal'))items.push(c)})}
+    else if(!/^lc-/.test(el.className))items.push(el)})}
+  if(items.length){root.classList.add('rv-on');
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:0.06,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){el.classList.add('rv');var r=el.getBoundingClientRect();if(r.top<window.innerHeight*0.94)el.classList.add('in','now');else io.observe(el)})}
+}
+})();
