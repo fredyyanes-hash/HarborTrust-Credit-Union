@@ -1244,3 +1244,15 @@ body.lock{overflow:hidden}
  .apf .mf-card>button[type=submit]{position:sticky;bottom:12px;z-index:15;box-shadow:0 8px 20px rgba(31,39,27,.22)}
 }
 .footer .col a.badge{display:block;width:max-content;padding:0;margin:0;background:none;border:0;line-height:0;min-height:0;height:auto;text-decoration:none}
+
+/* parallax layers (js/site.js adds html.px-on) */
+:root{--pxe:48px;--pxe-i:16px}
+.rt-hero{overflow:hidden}
+.rt-hero>.px-layer{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+@media(max-width:1100px){.rt-hero>.px-layer{background-position:70% center}}
+@media(min-width:701px){
+ html.px-on .hero>.bg,html.px-on .rt-hero>.px-layer{inset:calc(-1*var(--pxe)) 0;will-change:transform}
+ html.px-on .band .pic{position:relative}
+ html.px-on .band .pic img{position:absolute;left:0;top:calc(-1*var(--pxe-i));width:100%;height:calc(100% + 2*var(--pxe-i));will-change:transform}
+}
+@media(min-width:1101px){html.px-on .ca-hero .ph,html.px-on .lc-hero .ph{inset:calc(-1*var(--pxe)) 0;will-change:transform}}

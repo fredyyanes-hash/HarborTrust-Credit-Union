@@ -151,3 +151,25 @@ if(!reduce&&'IntersectionObserver' in window){
     items.forEach(function(el){el.classList.add('rv');var r=el.getBoundingClientRect();if(r.top<window.innerHeight*0.94)el.classList.add('in','now');else io.observe(el)})}
 }
 })();
+
+/* Parallax: hero photos, page-top banner photos and CTA band images move slightly slower than the page.
+   Transform only (no layout work), one update per frame, only for what is on screen, off for reduced motion and small screens. */
+(function(){
+if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var root=document.documentElement,items=[],vis=new Set(),tick=false;
+var rt=document.querySelector('.rt-hero');
+if(rt&&rt.style.backgroundImage&&rt.style.backgroundImage!=='none'){var l=document.createElement('div');l.className='px-layer';l.setAttribute('aria-hidden','true');l.style.backgroundImage=rt.style.backgroundImage;rt.insertBefore(l,rt.firstChild);rt.style.backgroundImage='none'}
+function add(sel,frameSel,min,kind){[].forEach.call(document.querySelectorAll(sel),function(el){var fr=frameSel?el.closest(frameSel):el.parentElement;if(fr)items.push({el:el,fr:fr,min:min,kind:kind})})}
+add('.hero>.bg',null,701,'bg');add('.rt-hero>.px-layer',null,701,'bg');add('.ca-hero .ph',null,1101,'bg');add('.lc-hero .ph',null,1101,'bg');add('.band .pic img','.pic',701,'img');
+if(!items.length)return;
+root.classList.add('px-on');
+var io=new IntersectionObserver(function(es){es.forEach(function(en){var it=en.target._px;if(!it)return;if(en.isIntersecting)vis.add(it);else vis.delete(it)});upd()},{rootMargin:'80px 0px'});
+items.forEach(function(it){it.fr._px=it;io.observe(it.fr)});
+function E(it){var v=parseFloat(getComputedStyle(root).getPropertyValue(it.kind==='img'?'--pxe-i':'--pxe'));return isNaN(v)?0:v}
+function upd(){tick=false;var vh=window.innerHeight,w=window.innerWidth;
+ vis.forEach(function(it){var el=it.el;if(w<it.min){if(el.style.transform)el.style.transform='';return}
+  var r=it.fr.getBoundingClientRect(),p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);p=Math.max(-1,Math.min(1,p));
+  el.style.transform='translate3d(0,'+(-p*E(it)).toFixed(1)+'px,0)'})}
+function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
+})();
