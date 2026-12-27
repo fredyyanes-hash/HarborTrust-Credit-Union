@@ -322,7 +322,7 @@ a{color:inherit;text-decoration:none}
 .ln-how .steps li{display:flex;gap:20px;align-items:flex-start}
 .ln-how .n{width:40px;height:40px;border-radius:20px;background:var(--primary);color:#333;font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.1em;display:flex;align-items:center;justify-content:center;flex:none}
 .ln-how .steps h3{font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;line-height:21px;letter-spacing:.08em;color:#404040;margin:2px 0 4px}
-.ln-how .steps p{font-size:11px;line-height:15.4px;color:#737373;margin:0;max-width:380px}
+.ln-how .steps p{font-size:11px;line-height:15.4px;color:var(--textmuted);margin:0;max-width:380px}
 .ln-how .apr{flex:1;margin-top:20px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:25px 38px;display:flex;gap:24px;align-items:center;min-height:415px}
 .ln-how .apr>img,.ln-how .apr>.px-w>img{width:280px;height:333px;object-fit:cover;border-radius:8px;flex:none}
 .ln-how .apr .tx{display:flex;flex-direction:column;gap:12px;align-items:flex-start;color:var(--textmuted);min-width:0}
@@ -1358,3 +1358,15 @@ body.has-applybar .totop{bottom:88px}
 @media(max-width:700px){.applybar strong{font-size:16px;line-height:20px}.totop{right:16px;bottom:16px}body.has-applybar .totop{bottom:80px}}
 @media(prefers-reduced-motion:reduce){.totop,.applybar{transition:none}}
 @media print{.totop,.applybar{display:none!important}}
+
+/* print: rates, calculators and articles print as clean pages */
+@media print{
+ .nav,.footer,.mscrim,.modal,.drawer,.totop,.applybar,.crumbs,.skip,.quick,.btn,.rd-prog{display:none!important}
+ body{background:#fff!important;color:#000!important}
+ *{animation:none!important;transition:none!important}
+ a{color:#000;text-decoration:underline}
+ section,table,tr,.pc-callout{break-inside:avoid}
+ img{max-width:100%!important}
+ .px-w{overflow:visible!important}
+ .px-w img{translate:none!important;scale:1!important}
+}
