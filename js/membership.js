@@ -1,4 +1,5 @@
 (function(){
+var DEMO=true; /* prototype: Submit continues without validating or sending anything */
 function $(i){return document.getElementById(i)}
 function fieldOf(el){return el.closest('.field')}
 function bad(el,msg){var f=fieldOf(el);f.classList.add('err');var e=$(el.id+'-e');if(e&&msg)e.textContent=msg;el.setAttribute('aria-invalid','true');return false}
@@ -8,7 +9,7 @@ function firstBad(form){var b=form.querySelector('.field.err input,.field.err se
 function wire(form){form.addEventListener('input',function(e){var t=e.target;if(t.id&&fieldOf(t)&&fieldOf(t).classList.contains('err'))good(t)});}
 var f1=$('mf-1');
 if(f1){wire(f1);
-  f1.addEventListener('submit',function(e){e.preventDefault();var ok=true;
+  f1.addEventListener('submit',function(e){e.preventDefault();if(DEMO){var m0=$('mf-verify');m0.classList.add('open');var b0=$('mf-send');if(b0)b0.focus();return}var ok=true;
     ['mf-fn','mf-ln','mf-un'].forEach(function(i){var el=$(i);if(empty(el)){bad(el);ok=false}else good(el)});
     var ph=$('mf-ph');if(ph.value.replace(/\D/g,'').length!==10){bad(ph);ok=false}else good(ph);
     var em=$('mf-em');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){bad(em);ok=false}else good(em);
@@ -28,7 +29,7 @@ if(f2){wire(f2);
   ['dragenter','dragover'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add('drag')})});
   ['dragleave','drop'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove('drag');if(n==='drop'&&e.dataTransfer&&e.dataTransfer.files.length){try{file.files=e.dataTransfer.files}catch(x){}pick()}})});
   var co=$('mf-co');co.addEventListener('change',function(){if(co.checked)good(co)});
-  f2.addEventListener('submit',function(e){e.preventDefault();var ok=true;
+  f2.addEventListener('submit',function(e){e.preventDefault();if(DEMO){$('mf-done').classList.add('open');return}var ok=true;
     ['mf-st','mf-ct','mf-jt','mf-pe'].forEach(function(i){var el=$(i);if(empty(el)){bad(el);ok=false}else good(el)});
     var d=dob.value.replace(/\D/g,''),v=false;
     if(d.length===8){var mm=+d.slice(0,2),dd=+d.slice(2,4),yy=+d.slice(4),dt=new Date(yy,mm-1,dd);v=dt.getFullYear()===yy&&dt.getMonth()===mm-1&&dt.getDate()===dd&&yy>1900&&dt<=new Date()}
