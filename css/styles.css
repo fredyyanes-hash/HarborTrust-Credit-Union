@@ -1370,3 +1370,18 @@ body.has-applybar .totop{bottom:88px}
  .px-w{overflow:visible!important}
  .px-w img{translate:none!important;scale:1!important}
 }
+
+/* flip cards: lift toward the viewer mid-flip, settle back down */
+.ab-lead{transition:z-index 0s 1s}
+.ab-lead .ft,.ab-lead .bk{transition:transform 1s cubic-bezier(.45,.05,.25,1),box-shadow 1s ease}
+@keyframes abLift{0%{scale:1}45%{scale:1.1}100%{scale:1}}
+@keyframes abShadow{0%,100%{box-shadow:0 0 0 rgba(31,39,27,0)}45%{box-shadow:0 22px 40px rgba(31,39,27,.28)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .ab-lead:hover,.ab-lead.lift{z-index:5;transition-delay:0s;animation:abLift 1s cubic-bezier(.45,.05,.25,1)}
+ .ab-lead:hover .ft,.ab-lead:hover .bk,.ab-lead.lift .ft,.ab-lead.lift .bk{animation:abShadow 1s ease}
+ .ab-lead.drop{z-index:5;transition-delay:0s;animation:abLift 1s cubic-bezier(.45,.05,.25,1)}
+ .ab-lead.drop .ft,.ab-lead.drop .bk{animation:abShadow 1s ease}
+}
+@media(hover:none) and (prefers-reduced-motion:no-preference){
+ .ab-lead.flip,.ab-lead.drop{z-index:5;animation:abLift 1s cubic-bezier(.45,.05,.25,1)}
+}

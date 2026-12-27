@@ -286,3 +286,10 @@ function upd(){tick=false;var y=window.scrollY,vh=window.innerHeight;up.classLis
  if(bar){var hb=hero?hero.getBoundingClientRect().bottom:0,ft=document.querySelector('.footer'),fy=ft?ft.getBoundingClientRect().top:1e9;bar.classList.toggle('show',hb<0&&fy>vh)}}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});window.addEventListener('resize',upd);upd();
 })();
+
+/* flip cards: replay the lift when the card flips back */
+(function(){try{document.querySelectorAll('.ab-lead').forEach(function(c){
+ function drop(){if(c.classList.contains('drop'))return;c.classList.add('drop');setTimeout(function(){c.classList.remove('drop')},1050)}
+ c.addEventListener('mouseleave',drop);
+ c.addEventListener('focusout',function(e){if(!c.contains(e.relatedTarget))drop()});
+})}catch(e){}})();
