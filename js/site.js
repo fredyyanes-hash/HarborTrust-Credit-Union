@@ -256,3 +256,12 @@ document.addEventListener('click',function(e){
  vp.addEventListener('dragstart',function(e){e.preventDefault()});
 });
 })();
+
+/* calculators: results update as you type (only when every field is a valid number) */
+(function(){
+var forms=document.querySelectorAll('.ca-form');if(!forms.length)return;
+[].forEach.call(forms,function(f){var t;
+ f.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){
+  var ok=true;[].forEach.call(f.querySelectorAll('input'),function(i){var v=parseFloat(String(i.value).replace(/[^0-9.\-]/g,''));if(!isFinite(v)||v<0)ok=false});
+  if(ok&&f.requestSubmit)f.requestSubmit()},350)})});
+})();

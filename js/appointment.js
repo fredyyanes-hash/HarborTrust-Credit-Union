@@ -38,6 +38,10 @@ f.addEventListener('submit',function(e){
  $('p-dt').textContent=$('s-dt').textContent;$('p-tm').textContent=$('s-tm').textContent;
  $('p-me').textContent=$('s-met').textContent;
  $('p-lo').textContent=m==='Phone'?'Phone Appointment':$('s-br').textContent;
+ (function(){var d=parseD($('ap-d').value),t=/^(\d+):(\d+) (AM|PM)$/.exec($('ap-t').value),a=$('p-ics');if(!d||!t||!a)return;
+  var h=+t[1]%12+(t[3]==='PM'?12:0),p=function(n){return (n<10?'0':'')+n},st=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(h)+t[2]+'00',en=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(h+1)+t[2]+'00';
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HarborTrust//Prototype//EN','BEGIN:VEVENT','UID:'+$('p-cn').textContent+'@harbortrust.example','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;TZID=America/New_York:'+st,'DTEND;TZID=America/New_York:'+en,'SUMMARY:HarborTrust appointment ('+$('s-met').textContent+')','LOCATION:'+$('p-lo').textContent.replace(/[,;]/g,' '),'DESCRIPTION:Confirmation number '+$('p-cn').textContent+'. Prototype appointment for a fictional credit union.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)})();
  $('ap-done').classList.add('open');
 });
 f.addEventListener('input',function(e){var w=e.target.closest&&e.target.closest('.field');if(w)w.classList.remove('err')});
