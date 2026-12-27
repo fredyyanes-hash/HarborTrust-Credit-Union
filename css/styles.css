@@ -1328,3 +1328,18 @@ body.lock{overflow:hidden}
 .px-w{display:block;overflow:hidden;flex:none;max-width:100%;line-height:0}
 @media(max-width:1100px){.slide>.px-w{width:100%}}
 @media(min-width:701px){html.px-on .px-w>img,html.px-on .card .im img,html.px-on .pbcard .im img,html.px-on .lc .im img,html.px-on .article .im img,html.px-on .cm-card .im img,html.px-on .cm-imp .im img,html.px-on .fe-im>img{scale:1.1;will-change:translate}}
+
+/* page transitions + image skeletons */
+@keyframes ptIn{from{opacity:0}to{opacity:1}}
+@keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes skIn{from{opacity:0}to{opacity:1}}
+body{animation:ptIn .35s ease backwards}
+html.pt-out body{opacity:0;transition:opacity .2s ease;animation:none}
+img.sk{background:linear-gradient(100deg,#efe3cf 30%,#f8f0e2 50%,#efe3cf 70%);background-size:300% 100%;animation:sk 1.3s linear infinite;color:transparent}
+img.sk-in{animation:skIn .45s ease}
+@media(prefers-reduced-motion:reduce){body{animation:none}html.pt-out body{transition:none;opacity:1}img.sk{animation:none}img.sk-in{animation:none}}
+/* carousels: drag / swipe */
+[data-lcar] .vp,[data-hcar] .vp{touch-action:pan-y;cursor:grab}
+[data-lcar].drag .vp,[data-hcar].drag .vp{cursor:grabbing}
+[data-lcar].drag .track,[data-hcar].drag .track{transition:none!important}
+[data-lcar] .vp img,[data-hcar] .vp img{-webkit-user-drag:none;user-select:none}
