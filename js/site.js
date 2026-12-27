@@ -265,3 +265,24 @@ var forms=document.querySelectorAll('.ca-form');if(!forms.length)return;
   var ok=true;[].forEach.call(f.querySelectorAll('input'),function(i){var v=parseFloat(String(i.value).replace(/[^0-9.\-]/g,''));if(!isFinite(v)||v<0)ok=false});
   if(ok&&f.requestSubmit)f.requestSubmit()},350)})});
 })();
+
+/* back to top + sticky apply bar */
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,main=document.getElementById('main');if(!main)return;
+var up=document.createElement('button');up.type='button';up.className='totop';up.setAttribute('aria-label','Back to top');
+up.innerHTML='<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.body.appendChild(up);
+up.addEventListener('click',function(){window.scrollTo({top:0,behavior:rm?'auto':'smooth'});var s=document.querySelector('.skip');if(s)setTimeout(function(){main.focus({preventScroll:true})},rm?0:400)});
+var links=[].slice.call(main.querySelectorAll('a[data-member]')),bar=null,hero=main.firstElementChild;
+if(links.length>=2&&!/^apply-/.test(location.pathname.split('/').pop())){
+ bar=document.createElement('aside');bar.className='applybar';bar.setAttribute('aria-label','Apply');
+ var nm=document.title.split('|')[0].trim();
+ bar.innerHTML='<div class="in"><strong></strong><button type="button" class="btn btn-primary">Apply Now</button></div>';bar.querySelector('strong').textContent=nm;
+ document.body.appendChild(bar);document.body.classList.add('has-applybar');
+ bar.querySelector('button').addEventListener('click',function(){var t=links[0];t.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});setTimeout(function(){t.focus({preventScroll:true})},rm?0:500)});
+}
+var tick=false;
+function upd(){tick=false;var y=window.scrollY,vh=window.innerHeight;up.classList.toggle('show',y>vh*1.2);
+ if(bar){var hb=hero?hero.getBoundingClientRect().bottom:0,ft=document.querySelector('.footer'),fy=ft?ft.getBoundingClientRect().top:1e9;bar.classList.toggle('show',hb<0&&fy>vh)}}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});window.addEventListener('resize',upd);upd();
+})();
