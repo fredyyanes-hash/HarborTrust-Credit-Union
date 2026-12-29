@@ -1385,3 +1385,16 @@ body.has-applybar .totop{bottom:88px}
 @media(hover:none) and (prefers-reduced-motion:no-preference){
  .ab-lead.flip,.ab-lead.drop{z-index:5;animation:abLift 1s cubic-bezier(.45,.05,.25,1)}
 }
+
+/* Home hero: five-layer scroll parallax (sky, sea, posts, lighthouse + shore, foreground ripples).
+   Layers are cut from the hero photo and line up exactly at rest; each slides at its own rate (set in --f). */
+.hero.hm{background:#8d867d}
+.hero.hm>.px{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none}
+.hero.hm .pxs{--w:max(100cqw,calc(100cqh*1344/756));--h:calc(var(--w)*756/1344);position:absolute;left:50%;top:calc((100cqh - var(--h))*.396);width:var(--w);height:var(--h);translate:-50% 0}
+.hero.hm .pl{position:absolute;display:block;max-width:none;height:auto;user-select:none;-webkit-user-drag:none;translate:0 calc(var(--p,0)*var(--f,0)*1px)}
+.hero.hm .pl-sky{--f:.5;left:0;top:-26.455%;width:100%;height:126.455%}
+.hero.hm .pl-water{--f:.15;left:0;top:68.122%;width:100%;height:31.878%}
+.hero.hm .pl-poles{--f:.13;left:56.548%;top:63.492%;width:10.417%;height:9.259%}
+.hero.hm .pl-isle{--f:.08;left:0;top:5.291%;width:55.432%;height:70.106%}
+.hero.hm .pl-rip{--f:-.1;left:0;top:76.72%;width:100%;height:23.28%}
+.hero.hm.px-on .pl{will-change:translate}

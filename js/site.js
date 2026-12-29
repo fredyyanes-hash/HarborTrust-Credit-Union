@@ -293,3 +293,16 @@ window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimation
  c.addEventListener('mouseleave',drop);
  c.addEventListener('focusout',function(e){if(!c.contains(e.relatedTarget))drop()});
 })}catch(e){}})();
+
+/* Home hero parallax: writes the scroll distance into --p; CSS slides each photo layer by its own factor. Off for reduced motion. */
+(function(){
+var h=document.querySelector('.hero.hm');if(!h||!h.querySelector('.px'))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var tick=false,on=false;
+function upd(){tick=false;var r=h.getBoundingClientRect(),p=Math.max(0,Math.min(h.offsetHeight,-r.top));h.style.setProperty('--p',p.toFixed(1))}
+function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+function start(){if(on)return;on=true;h.classList.add('px-on');window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req)}
+function stop(){if(!on)return;on=false;h.classList.remove('px-on');window.removeEventListener('scroll',req);window.removeEventListener('resize',req)}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start();upd()}else{stop();upd()}})},{rootMargin:'120px 0px'}).observe(h)}else{start()}
+upd();
+})();
